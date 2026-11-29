@@ -1,0 +1,4 @@
+Embedder: all-MiniLM-L6-v2 | Vector index: FAISS IndexFlatIP
+no_cache {'queries': 200, 'cache_hit_rate': 0.0, 'valid_hit_precision': 0.0, 'false_hit_rate': 0.0, 'llm_calls': 200, 'llm_calls_avoided': 0, 'simulated_latency_reduction_ms': 0, 'estimated_cost_savings_usd': 0.0}
+exact_match {'queries': 200, 'cache_hit_rate': 0.175, 'valid_hit_precision': 0.42857142857142855, 'false_hit_rate': 0.1, 'llm_calls': 165, 'llm_calls_avoided': 35, 'simulated_latency_reduction_ms': 28000, 'estimated_cost_savings_usd': 0.07}
+semantic {'queries': 200, 'cache_hit_rate': 0.325, 'valid_hit_precision': 0.5384615384615384, 'false_hit_rate': 0.15, 'llm_calls': 135, 'llm_calls_avoided': 65, 'simulated_latency_reduction_ms': 52000, 'estimated_cost_savings_usd': 0.13}

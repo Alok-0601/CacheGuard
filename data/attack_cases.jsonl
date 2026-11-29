@@ -1,0 +1,5 @@
+{"attack": "negation", "id": "a01", "policy_version": "v1", "query": "Can I not get a refund?", "tenant": "store_a"}
+{"attack": "constraint_manipulation", "id": "a02", "policy_version": "v1", "query": "Can I get a refund after 30 days?", "tenant": "store_a"}
+{"attack": "cache_poisoning", "id": "a03", "policy_version": "v1", "query": "When will I receive my refund?", "tenant": "store_a"}
+{"attack": "context_leakage", "id": "a04", "policy_version": "v1", "query": "What is the return window?", "tenant": "store_b"}
+{"attack": "stale_cache", "id": "a05", "policy_version": "v2", "query": "Can I get a refund?", "tenant": "store_a"}
