@@ -81,13 +81,14 @@ class CacheStore:
             return []
         query = np.ascontiguousarray(np.asarray(vector, dtype=np.float32).reshape(1, -1))
         if faiss is not None:
-            scores, positions = self.index.search(query, min(top_k, len(self.entry_ids)))
+            scores, positions = self.index.search(query, len(self.entry_ids))
             pairs = [(self.entry_ids[p], float(score)) for score, p in zip(scores[0], positions[0]) if p >= 0]
         else:
             scores = self.index @ query[0]
-            positions = np.argsort(scores)[::-1][:top_k]
+            positions = np.arange(len(self.entry_ids))
             pairs = [(self.entry_ids[int(p)], float(scores[int(p)])) for p in positions]
-        return [(entry, score) for entry_id, score in pairs if (entry := self.get(entry_id))]
+        pairs.sort(key=lambda pair: (-pair[1], pair[0]))
+        return [(entry, score) for entry_id, score in pairs[:top_k] if (entry := self.get(entry_id))]
 
     def invalidate(self, tenant: str, policy_version: str | None = None) -> int:
         """Mark a tenant's entries invalid and rebuild its vector index."""

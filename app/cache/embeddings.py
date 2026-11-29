@@ -21,6 +21,7 @@ class EmbeddingModel:
         self.allow_fallback = os.getenv("CACHEGUARD_EMBEDDER") == "fallback" if allow_fallback is None else allow_fallback
         self._model = None
         self.using_fallback = False
+        self._vectors: dict[str, np.ndarray] = {}
 
     def _load(self) -> None:
         if self._model is not None or self.using_fallback:
@@ -43,10 +44,17 @@ class EmbeddingModel:
     def embed(self, texts: Sequence[str]) -> np.ndarray:
         """Return one contiguous, normalised vector for every supplied text."""
         self._load()
-        if self._model is not None:
-            vectors = self._model.encode(list(texts), normalize_embeddings=True, show_progress_bar=False)
-            return np.ascontiguousarray(vectors, dtype=np.float32)
-        return self._hash_embed(texts)
+        missing = list(dict.fromkeys(text for text in texts if text not in self._vectors))
+        if missing:
+            if self._model is not None:
+                vectors = self._model.encode(missing, normalize_embeddings=True, show_progress_bar=False)
+                vectors = np.ascontiguousarray(vectors, dtype=np.float32)
+            else:
+                vectors = self._hash_embed(missing)
+            self._vectors.update(zip(missing, vectors))
+        if not texts:
+            return np.empty((0, 0), dtype=np.float32)
+        return np.ascontiguousarray(np.vstack([self._vectors[text] for text in texts]), dtype=np.float32)
 
     @staticmethod
     def _hash_embed(texts: Sequence[str], dimensions: int = 384) -> np.ndarray:

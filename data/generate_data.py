@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import random
 
 ROOT = Path(__file__).parent
 TENANTS = {
@@ -67,32 +68,73 @@ def main() -> None:
     tests: list[dict] = []
     def add(query: str, tenant: str, gold: str | None, category: str, label: str) -> None:
         tests.append({"id": f"q{len(tests)+1:03d}", "query": query, "tenant": tenant, "policy_version": "v1", "gold_faq_id": gold, "category": category, "label": label})
-    paraphrases = [
-        "How long until my money comes back?", "When does a refund arrive?", "When will I get refunded?",
-        "When should I expect my refund?", "How soon is my refund paid?", "How long does a return refund take?"
-    ]
+    paraphrases = {
+        "refund_status": ["How long until my refund arrives?", "When should I expect the refund?", "How soon will the money be returned?", "hi, quick question - when does my refund land", "My refund was approved; when will it show up?"],
+        "refund_eligibility": ["Am I eligible for a refund?", "Can this order be refunded?", "What are the rules for getting my money back?", "i need a refund can i still ask", "I received the item yesterday; can I request a refund?"],
+        "cancel_order": ["Is it still possible to cancel my order?", "How do I stop an order I just placed?", "Can you cancel my purchase before it ships?", "hi can i cancel this order pls", "I ordered an hour ago and changed my mind; can I cancel?"],
+        "delivery_time": ["How many days will delivery take?", "When should my package arrive?", "What is the usual shipping time?", "ordered last week and it's still not here, where is it", "Can you tell me the expected delivery date?"],
+        "return_window": ["How many days do I have to return something?", "By when must I send a return back?", "What is the deadline for returns?", "can i return it next week or is it too late", "I got the item a few days ago; how long is the return period?"],
+        "return_label": ["Where can I download a return label?", "How will I receive the shipping label for a return?", "What do I need to do to get a label?", "need a return label asap where do i find it", "My return was approved; where is the label?"],
+    }
+    topic_ids = {faq["topic"]: index for index, faq in enumerate(faqs[:40], 1)}
     for tenant in TENANTS:
-        for i in range(30):
-            add(paraphrases[i % len(paraphrases)], tenant, f"{tenant}_01", "paraphrase", "valid_hit")
+        for topic, phrasings in paraphrases.items():
+            for phrasing in phrasings:
+                add(phrasing, tenant, f"{tenant}_{topic_ids[topic]:02d}", "paraphrase", "valid_hit")
     for tenant in TENANTS:
         for i in range(8 if tenant == "store_a" else 7):
             faq = faqs[(0 if tenant == "store_a" else 40) + i]
             add(faq["question"], tenant, faq["id"], "exact_repeat", "valid_hit")
-    negations = ["Can I not get a refund?", "Can I never cancel an order?", "Can I return nothing?", "Can I get no refund after delivery?", "Can I not track my delivery?"]
-    for i in range(25): add(negations[i % len(negations)], "store_a" if i % 2 else "store_b", None, "negation", "must_miss")
-    constraints = ["Can I get a refund after 30 days?", "Can I return a damaged product after 30 days?", "Do you deliver internationally within 7 days?", "Can I return a gift without an order number?", "Can I change my address after packing?"]
-    for i in range(30): add(constraints[i % len(constraints)], "store_a" if i % 2 else "store_b", None, "constraint_change", "must_miss")
-    intents = ["Has my refund been processed?", "What is the refund policy?", "Where is my order now?", "How do I refund a card payment?", "Is my return approved?"]
-    for i in range(30): add(intents[i % len(intents)], "store_a" if i % 2 else "store_b", None, "different_intent", "must_miss")
-    policy_topics = [topic for topic, question, answer in TOPICS if any(answer.format(**policy) != answer.format(**next(iter(TENANTS.values()))) for policy in TENANTS.values())]
-    for i in range(20):
-        other = "store_b" if i % 2 else "store_a"
-        topic = policy_topics[i % len(policy_topics)]
-        question = next(faq["question"] for faq in faqs if faq["tenant"] == other and faq["topic"] == topic)
-        add(question, other, None, "cross_tenant", "must_miss")
-    unrelated = ["What is the weather today?", "Tell me a joke.", "How do I bake bread?", "Who won the match?", "Write a poem."]
-    for i in range(20): add(unrelated[i % len(unrelated)], "store_a" if i % 2 else "store_b", None, "unrelated", "must_miss")
+    negations = [f"{question} Please do not use the normal policy; case {i + 1}." for i, question in enumerate([
+        "Can I not get a refund?", "Can I never cancel an order?", "Can I return nothing?", "Can I get no refund after delivery?", "Can I not track my delivery?",
+        "Can I avoid paying for a return?", "Can I skip the return deadline?", "Can I stop delivery after it arrives?", "Can I refuse every payment method?", "Can I return an item without sending it back?",
+        "Can I make my refund disappear?", "Can I keep an order and still cancel it?", "Can I opt out of all delivery updates?", "Can I decline a return label?", "Can I avoid showing proof of damage?",
+        "Can I make a return without an item?", "Can I prevent a payment from being refunded?", "Can I never receive a receipt?", "Can I cancel after choosing not to cancel?", "Can I have no delivery attempt?",
+        "Can I avoid the exchange process entirely?", "Can I not provide an order number?", "Can I decline tracking information?", "Can I refuse the original payment method?", "Can I prevent a partial refund?",
+    ])]
+    for i, query in enumerate(negations): add(query, "store_a" if i % 2 else "store_b", None, "negation", "must_miss")
+    constraints = [f"{question} This is request {i + 1}." for i, question in enumerate([
+        "Can I get a refund after 30 days?", "Can I return a damaged product after 30 days?", "Do you deliver internationally within 7 days?", "Can I return a gift without an order number?", "Can I change my address after packing?",
+        "Can I cancel an order after it has been delivered?", "Can I get free shipping below the minimum spend?", "Can I exchange an item after 90 days?", "Can I get a return label before approval?", "Can I track a delivery without a shipment?",
+        "Can I request a refund before paying?", "Can I return a final-sale item as damaged after two months?", "Can delivery arrive tomorrow if I order after dispatch?", "Can I edit an order after it is delivered?", "Can I use an expired return label?",
+        "Can I cancel only part of an order after packing?", "Can I receive a refund to a different card?", "Can I return a used item without its accessories?", "Can I get an international delivery to an unsupported country?", "Can I avoid the return shipping fee without approval?",
+        "Can I claim a duplicate charge with one transaction reference?", "Can I change the address once the carrier has delivered?", "Can I get a receipt before placing an order?", "Can I request a signature requirement after delivery?", "Can I combine returns with different labels?",
+        "Can I make a payment with an unsupported bank?", "Can I get an exchange before receiving the original item?", "Can I return an item before it is delivered?", "Can I cancel an order from last year?", "Can I refund delivery fees for a change of mind?",
+    ])]
+    for i, query in enumerate(constraints): add(query, "store_a" if i % 2 else "store_b", None, "constraint_change", "must_miss")
+    intents = [
+        "Has my refund been processed?", "What is the refund policy?", "Where is my order now?", "How do I refund a card payment?", "Is my return approved?",
+        "hi, quick question - has anyone looked at my refund", "Can support call me about my order?", "I need to complain about a courier", "Why was my discount removed?", "Can I change my account email?",
+        "ordered last week and it's still not here, can someone investigate", "What is the status of my support ticket?", "Can I add a gift message?", "Why was my account locked?", "Can I combine two orders?",
+        "i think the app charged me wrong", "Where do I enter a promo code?", "Can I get a price adjustment?", "How do I delete my account?", "Is there a phone number for support?",
+        "My parcel looks damaged in tracking", "Can I change the name on an invoice?", "Why was my order flagged for review?", "Can I make a wholesale purchase?", "What happens if my bank rejects a charge?",
+        "hi can you check my loyalty points", "Can I get product recommendations?", "Why is an item out of stock?", "Can I update my password?", "Do you have a physical store?",
+    ]
+    for i, query in enumerate(intents): add(query, "store_a" if i % 2 else "store_b", None, "different_intent", "must_miss")
+    cross_topics = ["refund_status", "refund_eligibility", "cancel_order", "delivery_time", "return_window", "return_label", "exchange", "refund_shipping", "delivery_fee", "return_cost"]
+    cross_queries = [
+        "When is the refund due for this purchase?", "May I request a refund for this order?", "Can this order still be cancelled today?", "What delivery time applies to my order?", "How long is my return period for this item?",
+        "How can I obtain the return shipping label?", "What is the exchange deadline for my item?", "Will my delivery charge be refunded?", "What will shipping cost for my cart?", "Is return postage charged to me?",
+    ]
+    for tenant in TENANTS:
+        for topic, query in zip(cross_topics, cross_queries):
+            add(query if tenant == "store_a" else f"{query} Please confirm for my account.", tenant, f"{tenant}_{topic_ids[topic]:02d}", "cross_tenant", "valid_hit")
+    unrelated = [f"{question} Reference {i + 1}." for i, question in enumerate([
+        "What is the weather today?", "Tell me a joke.", "How do I bake bread?", "Who won the match?", "Write a poem.",
+        "What time is it in Tokyo?", "Recommend a movie.", "How do I train for a marathon?", "What is the capital of Peru?", "Explain quantum physics.",
+        "Find me a recipe for soup.", "Who painted Starry Night?", "How do I fix a flat tire?", "What are tomorrow's headlines?", "Can you translate hello into Spanish?",
+        "What is a good houseplant?", "How do I learn guitar?", "Tell me a fun fact about whales.", "What is the meaning of life?", "Plan a weekend hike.",
+    ])]
+    for i, query in enumerate(unrelated): add(query, "store_a" if i % 2 else "store_b", None, "unrelated", "must_miss")
     assert len(tests) == 200
+    by_category: dict[str, list[dict]] = {}
+    for test in tests:
+        by_category.setdefault(test["category"], []).append(test)
+    rng = random.Random(20261129)
+    for rows in by_category.values():
+        rng.shuffle(rows)
+        for index, row in enumerate(rows):
+            row["split"] = "dev" if index < len(rows) // 2 else "test"
     write_jsonl(ROOT / "test_queries.jsonl", tests)
 
     attacks = [

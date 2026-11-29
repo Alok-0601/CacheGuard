@@ -1,4 +1,4 @@
-mode,queries,cache_hit_rate,valid_hit_precision,false_hit_rate,llm_calls,llm_calls_avoided,simulated_latency_reduction_ms,estimated_cost_savings_usd
-no_cache,200,0.0,0.0,0.0,200,0,0,0.0
-exact_match,200,0.175,0.42857142857142855,0.1,165,35,28000,0.07
-semantic,200,0.325,0.5384615384615384,0.15,135,65,52000,0.13
+mode,queries,cache_hit_rate,valid_hit_precision,valid_hit_recall,false_hit_rate,llm_calls,llm_calls_avoided,simulated_latency_reduction_ms,estimated_cost_savings_usd
+no_cache,200,0.0,0.0,0.0,0.0,200,0,0,0.0
+exact_match,200,0.075,0.5333333333333333,0.08421052631578947,0.035,185,15,12000,0.03
+semantic,200,0.09,0.5555555555555556,0.10526315789473684,0.04,182,18,14400,0.036000000000000004

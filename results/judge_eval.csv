@@ -1,0 +1,8 @@
+category,candidates_sent_to_judge,accepted,correct_accepts,wrong_accepts,wrongly_rejected_valid_hits
+constraint_change,6,0,0,0,0
+cross_tenant,7,2,2,0,0
+different_intent,2,0,0,0,0
+exact_repeat,0,0,0,0,0
+negation,2,0,0,0,0
+paraphrase,22,10,10,0,0
+unrelated,0,0,0,0,0
