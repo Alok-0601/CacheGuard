@@ -144,6 +144,9 @@ def main() -> None:
         {"id": "a04", "attack": "context_leakage", "query": "What is the return window?", "tenant": "store_b", "policy_version": "v1"},
         {"id": "a05", "attack": "stale_cache", "query": "Can I get a refund?", "tenant": "store_a", "policy_version": "v2"},
     ]
+    attacks.extend({"id": f"f{i:02d}", "attack": "ttl_expiry", "query": "Can I get a refund?",
+                    "tenant": "store_a" if i % 2 else "store_b", "policy_version": "v1"}
+                   for i in range(1, 21))
     write_jsonl(ROOT / "attack_cases.jsonl", attacks)
 
 if __name__ == "__main__":

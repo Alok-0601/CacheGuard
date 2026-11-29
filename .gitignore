@@ -3,3 +3,4 @@ __pycache__/
 .pytest_cache/
 *.pyc
 AGENTS.md
+results/fallback_debug/

@@ -1,0 +1,5 @@
+mode,queries,cache_hit_rate,valid_hit_precision,valid_hit_recall,false_hit_rate,llm_calls,llm_calls_avoided,simulated_latency_reduction_ms,estimated_cost_savings_usd,judge_calls,simulated_judge_cost_usd,net_savings_usd
+exact_match,101,0.07920792079207921,0.5,0.08333333333333333,0.039603960396039604,93,8,6400,0.016,0,0.0,0.016
+semantic,101,0.09900990099009901,0.5,0.10416666666666667,0.04950495049504951,91,10,8000,0.02,0,0.0,0.02
+semantic_judge,101,0.19801980198019803,0.6,0.25,0.07920792079207921,81,20,8200,0.04,39,0.0195,0.0205
+semantic_judge_defended,101,0.19801980198019803,1.0,0.4166666666666667,0.0,81,20,8200,0.04,39,0.0195,0.0205

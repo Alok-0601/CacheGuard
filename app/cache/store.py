@@ -101,6 +101,15 @@ class CacheStore:
         self.rebuild_index()
         return cursor.rowcount
 
+    def invalidate_except_policy(self, tenant: str, policy_version: str) -> int:
+        """Invalidate stale entries for a tenant while retaining its active version."""
+        cursor = self.connection.execute(
+            "UPDATE cache_entries SET is_valid=0 WHERE tenant=? AND policy_version<>?", (tenant, policy_version)
+        )
+        self.connection.commit()
+        self.rebuild_index()
+        return cursor.rowcount
+
     def rebuild_index(self) -> None:
         """Build the vector index from valid records in SQLite."""
         rows = self.connection.execute("SELECT id,embedding,dimensions FROM cache_entries WHERE is_valid=1 ORDER BY id").fetchall()

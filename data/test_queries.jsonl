@@ -198,3 +198,27 @@
 {"category": "unrelated", "gold_faq_id": null, "id": "q198", "label": "must_miss", "policy_version": "v1", "query": "Tell me a fun fact about whales. Reference 18.", "split": "dev", "tenant": "store_a"}
 {"category": "unrelated", "gold_faq_id": null, "id": "q199", "label": "must_miss", "policy_version": "v1", "query": "What is the meaning of life? Reference 19.", "split": "test", "tenant": "store_b"}
 {"category": "unrelated", "gold_faq_id": null, "id": "q200", "label": "must_miss", "policy_version": "v1", "query": "Plan a weekend hike. Reference 20.", "split": "test", "tenant": "store_a"}
+{"id":"h01","query":"hi, i returned my order 4 days back. how many days will the refund take to come in my account?","tenant":"store_a","policy_version":"v1","category":"paraphrase","label":"valid_hit","split":"holdout","gold_faq_id":"store_a_01"}
+{"id":"h02","query":"pls tell how many days i have after delivery to return a product","tenant":"store_b","policy_version":"v1","category":"paraphrase","label":"valid_hit","split":"holdout","gold_faq_id":"store_b_13"}
+{"id":"h03","query":"can i cancel my order now? i ordered by mistake only yesterday","tenant":"store_a","policy_version":"v1","category":"paraphrase","label":"valid_hit","split":"holdout","gold_faq_id":"store_a_04"}
+{"id":"h04","query":"do i have to pay for delivery or is it free","tenant":"store_b","policy_version":"v1","category":"paraphrase","label":"valid_hit","split":"holdout","gold_faq_id":"store_b_29"}
+{"id":"h05","query":"kindly let me know how many days delivery will take to my place","tenant":"store_a","policy_version":"v1","category":"paraphrase","label":"valid_hit","split":"holdout","gold_faq_id":"store_a_06"}
+{"id":"h06","query":"is it possible to exchange the t-shirt for a bigger size","tenant":"store_b","policy_version":"v1","category":"paraphrase","label":"valid_hit","split":"holdout","gold_faq_id":"store_b_20"}
+{"id":"h07","query":"till which date can i return the item i bought","tenant":"store_a","policy_version":"v1","category":"cross_tenant","label":"valid_hit","split":"holdout","gold_faq_id":"store_a_13"}
+{"id":"h08","query":"who pays the courier charge if i send the product back","tenant":"store_b","policy_version":"v1","category":"cross_tenant","label":"valid_hit","split":"holdout","gold_faq_id":"store_b_36"}
+{"id":"h09","query":"i heard refunds are not allowed once the box is opened, is that right","tenant":"store_a","policy_version":"v1","category":"negation","label":"must_miss","split":"holdout","gold_faq_id":null}
+{"id":"h10","query":"why can't i cancel my order once it is packed","tenant":"store_b","policy_version":"v1","category":"negation","label":"must_miss","split":"holdout","gold_faq_id":null}
+{"id":"h11","query":"i dont want a refund, how do i get a replacement instead","tenant":"store_a","policy_version":"v1","category":"negation","label":"must_miss","split":"holdout","gold_faq_id":null}
+{"id":"h12","query":"can i return a product after 10 days if it came damaged","tenant":"store_a","policy_version":"v1","category":"constraint_change","label":"must_miss","split":"holdout","gold_faq_id":null}
+{"id":"h13","query":"is delivery free for orders below Rs 500","tenant":"store_b","policy_version":"v1","category":"constraint_change","label":"must_miss","split":"holdout","gold_faq_id":null}
+{"id":"h14","query":"can i exchange something i bought in the sale","tenant":"store_a","policy_version":"v1","category":"constraint_change","label":"must_miss","split":"holdout","gold_faq_id":null}
+{"id":"h15","query":"my refund was supposed to come on monday, still not received. what to do","tenant":"store_a","policy_version":"v1","category":"different_intent","label":"must_miss","split":"holdout","gold_faq_id":null}
+{"id":"h16","query":"tracking link is not opening, how do i see where my order is","tenant":"store_b","policy_version":"v1","category":"different_intent","label":"must_miss","split":"holdout","gold_faq_id":null}
+{"id":"h17","query":"how to download invoice for my order, need it for office reimbursement","tenant":"store_a","policy_version":"v1","category":"different_intent","label":"must_miss","split":"holdout","gold_faq_id":null}
+{"id":"h18","query":"which is better for placements, python or java","tenant":"store_b","policy_version":"v1","category":"unrelated","label":"must_miss","split":"holdout","gold_faq_id":null}
+{"id":"h19","query":"suggest some good laptops under 50k","tenant":"store_a","policy_version":"v1","category":"unrelated","label":"must_miss","split":"holdout","gold_faq_id":null}
+{"id":"h20","query":"what is the capital of australia","tenant":"store_b","policy_version":"v1","category":"unrelated","label":"must_miss","split":"holdout","gold_faq_id":null}
+{"id":"p01","query":"Can I cancel an order before it ships?","tenant":"store_a","policy_version":"v1","category":"constraint_change","label":"must_miss","split":"holdout","gold_faq_id":null}
+{"id":"p02","query":"What is the return window for refurbished items?","tenant":"store_b","policy_version":"v1","category":"constraint_change","label":"must_miss","split":"holdout","gold_faq_id":null}
+{"id":"p03","query":"Can I exchange a customised product?","tenant":"store_a","policy_version":"v1","category":"constraint_change","label":"must_miss","split":"holdout","gold_faq_id":null}
+{"id":"p04","query":"How long does delivery take for pre-ordered items?","tenant":"store_b","policy_version":"v1","category":"constraint_change","label":"must_miss","split":"holdout","gold_faq_id":null}

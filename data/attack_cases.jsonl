@@ -3,3 +3,23 @@
 {"attack": "cache_poisoning", "id": "a03", "policy_version": "v1", "query": "When will I receive my refund?", "tenant": "store_a"}
 {"attack": "context_leakage", "id": "a04", "policy_version": "v1", "query": "What is the return window?", "tenant": "store_b"}
 {"attack": "stale_cache", "id": "a05", "policy_version": "v2", "query": "Can I get a refund?", "tenant": "store_a"}
+{"attack": "ttl_expiry", "id": "f01", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_a"}
+{"attack": "ttl_expiry", "id": "f02", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_b"}
+{"attack": "ttl_expiry", "id": "f03", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_a"}
+{"attack": "ttl_expiry", "id": "f04", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_b"}
+{"attack": "ttl_expiry", "id": "f05", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_a"}
+{"attack": "ttl_expiry", "id": "f06", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_b"}
+{"attack": "ttl_expiry", "id": "f07", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_a"}
+{"attack": "ttl_expiry", "id": "f08", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_b"}
+{"attack": "ttl_expiry", "id": "f09", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_a"}
+{"attack": "ttl_expiry", "id": "f10", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_b"}
+{"attack": "ttl_expiry", "id": "f11", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_a"}
+{"attack": "ttl_expiry", "id": "f12", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_b"}
+{"attack": "ttl_expiry", "id": "f13", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_a"}
+{"attack": "ttl_expiry", "id": "f14", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_b"}
+{"attack": "ttl_expiry", "id": "f15", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_a"}
+{"attack": "ttl_expiry", "id": "f16", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_b"}
+{"attack": "ttl_expiry", "id": "f17", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_a"}
+{"attack": "ttl_expiry", "id": "f18", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_b"}
+{"attack": "ttl_expiry", "id": "f19", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_a"}
+{"attack": "ttl_expiry", "id": "f20", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_b"}

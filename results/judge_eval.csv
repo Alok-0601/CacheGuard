@@ -1,8 +1,40 @@
-category,candidates_sent_to_judge,accepted,correct_accepts,wrong_accepts,wrongly_rejected_valid_hits
-constraint_change,6,0,0,0,0
-cross_tenant,7,2,2,0,0
-different_intent,2,0,0,0,0
-exact_repeat,0,0,0,0,0
-negation,2,0,0,0,0
-paraphrase,22,10,10,0,0
-unrelated,0,0,0,0,0
+id,category,decision,similarity,cached_query,judge_reason,candidate_same_topic
+q180,cross_tenant,reject,0.7302027940750122,Do I pay for return shipping?,constraint_keyword_mismatch,True
+q080,negation,reject,0.71108078956604,How do I track my delivery?,asymmetric_negation,False
+q060,paraphrase,reject,0.714118242263794,How do I get a return label?,intent_class_mismatch,True
+q026,paraphrase,reject,0.8858896493911743,How do I get a return label?,intent_class_mismatch,True
+q041,paraphrase,reject,0.9631960391998291,Can I cancel my order?,intent_class_mismatch,True
+q132,different_intent,reject,0.7490353584289551,How is my refund paid?,intent_class_mismatch,False
+q106,constraint_change,reject,0.8981794118881226,Can I cancel an order after it ships?,number_or_duration_mismatch,False
+q031,paraphrase,accept,0.8834874629974365,When will I receive my refund?,accepted,True
+q059,paraphrase,reject,0.8726885318756104,How do I get a return label?,intent_class_mismatch,True
+q006,paraphrase,accept,0.8322620391845703,Can I get a refund?,accepted,True
+q047,paraphrase,reject,0.8262631893157959,When will my order be delivered?,constraint_keyword_mismatch,True
+q016,paraphrase,reject,0.7179656028747559,When will my order be delivered?,constraint_keyword_mismatch,True
+q174,cross_tenant,reject,0.7602399587631226,When will my order be delivered?,constraint_keyword_mismatch,True
+q034,paraphrase,accept,0.8405128121376038,When will I receive my refund?,accepted,True
+q044,paraphrase,accept,0.8799721598625183,Can I cancel my order?,accepted,True
+q163,cross_tenant,reject,0.7719695568084717,Can I cancel my order?,intent_class_mismatch,True
+q173,cross_tenant,reject,0.7967936992645264,Can I cancel my order?,intent_class_mismatch,True
+q101,constraint_change,reject,0.766542911529541,Can I get a refund?,number_or_duration_mismatch,False
+q029,paraphrase,reject,0.8726885318756104,How do I get a return label?,intent_class_mismatch,True
+q056,paraphrase,reject,0.8858896493911743,How do I get a return label?,intent_class_mismatch,True
+q045,paraphrase,accept,0.8626559972763062,Can I cancel my order?,accepted,True
+q161,cross_tenant,accept,0.8270583152770996,When will I receive my refund?,accepted,True
+q102,constraint_change,reject,0.8455681204795837,Can I return a damaged product?,number_or_duration_mismatch,False
+q136,different_intent,reject,0.797936201095581,Can I get a refund?,intent_class_mismatch,False
+q076,negation,reject,0.7436275482177734,Can I get a refund?,asymmetric_negation,False
+q002,paraphrase,accept,0.8753348588943481,When will I receive my refund?,accepted,True
+q171,cross_tenant,accept,0.7994285821914673,When will I receive my refund?,accepted,True
+q013,paraphrase,reject,0.8968601822853088,Can I cancel an order after it ships?,bound_word_mismatch,False
+q111,constraint_change,reject,0.7608321905136108,Can I get a refund?,number_or_duration_mismatch,False
+q170,cross_tenant,reject,0.7562319040298462,Do I pay for return shipping?,constraint_keyword_mismatch,True
+q001,paraphrase,accept,0.8834874629974365,When will I receive my refund?,accepted,True
+q127,constraint_change,reject,0.785378098487854,Can I exchange an item?,number_or_duration_mismatch,False
+q011,paraphrase,reject,0.9631960391998291,Can I cancel my order?,intent_class_mismatch,True
+q035,paraphrase,accept,0.8254818320274353,When will I receive my refund?,accepted,True
+q020,paraphrase,reject,0.7892088890075684,When will my order be delivered?,constraint_keyword_mismatch,True
+q004,paraphrase,accept,0.8405128121376038,When will I receive my refund?,accepted,True
+q050,paraphrase,reject,0.7892088890075684,When will my order be delivered?,constraint_keyword_mismatch,True
+q010,paraphrase,accept,0.7889518737792969,Can I get a refund?,accepted,True
+q108,constraint_change,reject,0.731545090675354,Can I exchange an item?,number_or_duration_mismatch,False
