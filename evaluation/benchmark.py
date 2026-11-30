@@ -5,7 +5,6 @@ import csv
 from collections import defaultdict
 import argparse
 import json
-import os
 from pathlib import Path
 import random
 from typing import Iterable
@@ -98,6 +97,8 @@ def run_mode(mode: str, faqs: list[dict], queries: list[dict], embeddings: Embed
                         "cached_query": entry.query if entry else None, "judge_calls": result.judge_calls,
                         "simulated_judge_cost_usd": result.simulated_judge_cost_usd, "judge_reason": result.judge_reason,
                         "judge_decision": "reject" if result.judge_calls and result.source == "llm" else ("accept" if result.judge_calls else None),
+                        "matched_faq_id": entry.faq_id if entry else None,
+                        "matched_tenant": entry.tenant if entry else None,
                         "judge_candidate_correct": judge_candidate_correct,
                         "false_hit_reason": false_hit_reason(result, query, entry, faqs_by_id)})
     return records, summarize(records)
@@ -129,12 +130,33 @@ def judge_candidate_rows(records: list[dict]) -> list[dict]:
 
 
 def results_directory(embeddings: EmbeddingModel) -> Path:
-    """Select a write location only after the embedder has been verified."""
+    """Refuse to write benchmark results unless MiniLM is active."""
     if embeddings.using_fallback:
-        if os.getenv("CACHEGUARD_EMBEDDER") != "fallback":
-            raise RuntimeError("Benchmark refused: real all-MiniLM-L6-v2 is required.")
-        return RESULTS / "fallback_debug"
+        raise RuntimeError("Benchmark refused: real all-MiniLM-L6-v2 is required for results.")
     return RESULTS
+
+
+def write_holdout_queries(output: Path, queries: list[dict], records: list[dict], modes: tuple[str, ...]) -> None:
+    """Write one wide, auditable row for every holdout query."""
+    by_key = {(record["id"], record["mode"]): record for record in records}
+    metric_names = ("decision", "similarity", "matched_faq_id", "matched_tenant", "judge_reason", "correct", "false_hit_reason")
+    fields = ["id", "category", "tenant", "label", *[f"{mode}_{name}" for mode in modes for name in metric_names]]
+    rows = []
+    for query in queries:
+        row = {field: query[field] for field in ("id", "category", "tenant", "label")}
+        for mode in modes:
+            record = by_key[(query["id"], mode)]
+            decision = "hit" if record["source"] == "cache" else ("judge_reject" if record["judge_calls"] else "miss")
+            row.update({f"{mode}_decision": decision, f"{mode}_similarity": record["similarity"],
+                        f"{mode}_matched_faq_id": record["matched_faq_id"],
+                        f"{mode}_matched_tenant": record["matched_tenant"],
+                        f"{mode}_judge_reason": record["judge_reason"], f"{mode}_correct": record["correct"],
+                        f"{mode}_false_hit_reason": record["false_hit_reason"]})
+        rows.append(row)
+    with (output / "benchmark_holdout_queries.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def main() -> None:
@@ -143,6 +165,7 @@ def main() -> None:
     parser.add_argument("--output-stem", default="benchmark_m4")
     parser.add_argument("--modes", default=",".join(MODES), help="Comma-separated cache modes (2--5).")
     parser.add_argument("--split", default="test")
+    parser.add_argument("--sweep-t-high", type=float, nargs="+", metavar="VALUE")
     parser.add_argument("--t-low", type=float, default=.70)
     parser.add_argument("--sweep-t-low", type=float, nargs="+", metavar="VALUE")
     args = parser.parse_args()
@@ -152,6 +175,8 @@ def main() -> None:
         parser.error(f"unsupported modes: {', '.join(sorted(unknown))}")
     faqs, all_queries = read_jsonl(DATA / "faq.jsonl"), read_jsonl(DATA / "test_queries.jsonl")
     queries = [query for query in all_queries if query["split"] == args.split]
+    if not queries:
+        parser.error(f"no queries found for split: {args.split}")
     embeddings = EmbeddingModel()
     embeddings.embed(["CacheGuard benchmark backend check", *[faq["question"] for faq in faqs], *[query["query"] for query in all_queries]])
     output = results_directory(embeddings)
@@ -159,6 +184,18 @@ def main() -> None:
     backend = {"embedder": "fallback" if embeddings.using_fallback else embeddings.model_name,
                "vector_index": "FAISS IndexFlatIP" if faiss is not None else "NumPy fallback"}
     print(f"Embedder: {backend['embedder']} | Vector index: {backend['vector_index']}")
+    if args.sweep_t_high and args.sweep_t_low:
+        parser.error("choose only one threshold sweep")
+    if args.sweep_t_high:
+        if len(modes) != 1:
+            parser.error("--sweep-t-high requires exactly one mode")
+        sweep_rows = []
+        for t_high in args.sweep_t_high:
+            _, metrics = run_mode(modes[0], faqs, queries, embeddings, t_high=t_high, t_low=min(args.t_low, t_high))
+            sweep_rows.append({"t_high": t_high, **metrics})
+        with (output / f"{args.output_stem}.csv").open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=sweep_rows[0].keys()); writer.writeheader(); writer.writerows(sweep_rows)
+        return
     if args.sweep_t_low:
         sweep_rows = []
         for t_low in args.sweep_t_low:
@@ -176,6 +213,8 @@ def main() -> None:
     with (output / f"{args.output_stem}.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=["mode", *next(iter(all_metrics.values())).keys()])
         writer.writeheader(); writer.writerows({"mode": mode, **metrics} for mode, metrics in all_metrics.items())
+    if args.split == "holdout":
+        write_holdout_queries(output, queries, all_records, modes)
     judge_rows = judge_evaluation(all_records)
     candidate_rows = judge_candidate_rows(all_records)
     with (output / "judge_eval.csv").open("w", newline="", encoding="utf-8") as handle:

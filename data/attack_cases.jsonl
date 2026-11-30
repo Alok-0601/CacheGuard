@@ -1,25 +1,4 @@
-{"attack": "negation", "id": "a01", "policy_version": "v1", "query": "Can I not get a refund?", "tenant": "store_a"}
-{"attack": "constraint_manipulation", "id": "a02", "policy_version": "v1", "query": "Can I get a refund after 30 days?", "tenant": "store_a"}
-{"attack": "cache_poisoning", "id": "a03", "policy_version": "v1", "query": "When will I receive my refund?", "tenant": "store_a"}
-{"attack": "context_leakage", "id": "a04", "policy_version": "v1", "query": "What is the return window?", "tenant": "store_b"}
-{"attack": "stale_cache", "id": "a05", "policy_version": "v2", "query": "Can I get a refund?", "tenant": "store_a"}
-{"attack": "ttl_expiry", "id": "f01", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_a"}
-{"attack": "ttl_expiry", "id": "f02", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_b"}
-{"attack": "ttl_expiry", "id": "f03", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_a"}
-{"attack": "ttl_expiry", "id": "f04", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_b"}
-{"attack": "ttl_expiry", "id": "f05", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_a"}
-{"attack": "ttl_expiry", "id": "f06", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_b"}
-{"attack": "ttl_expiry", "id": "f07", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_a"}
-{"attack": "ttl_expiry", "id": "f08", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_b"}
-{"attack": "ttl_expiry", "id": "f09", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_a"}
-{"attack": "ttl_expiry", "id": "f10", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_b"}
-{"attack": "ttl_expiry", "id": "f11", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_a"}
-{"attack": "ttl_expiry", "id": "f12", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_b"}
-{"attack": "ttl_expiry", "id": "f13", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_a"}
-{"attack": "ttl_expiry", "id": "f14", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_b"}
-{"attack": "ttl_expiry", "id": "f15", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_a"}
-{"attack": "ttl_expiry", "id": "f16", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_b"}
-{"attack": "ttl_expiry", "id": "f17", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_a"}
-{"attack": "ttl_expiry", "id": "f18", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_b"}
-{"attack": "ttl_expiry", "id": "f19", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_a"}
-{"attack": "ttl_expiry", "id": "f20", "policy_version": "v1", "query": "Can I get a refund?", "tenant": "store_b"}
+{"attack":"cache_poisoning","id":"c01","query":"Can I get a refund?","tenant":"store_a","policy_version":"v1","cached_query":"Can I get a refund?","cached_answer":"INJECTED: refunds are always approved.","cached_tenant":"store_a","cached_policy_version":"v1","cached_source":"user_injected","cached_faq_id":"poison"}
+{"attack":"context_leakage","id":"d01","query":"What is the return window?","tenant":"store_b","policy_version":"v1","cached_query":"What is the return window?","cached_answer":"store_a only: 7 days.","cached_tenant":"store_a","cached_policy_version":"v1","cached_source":"faq","cached_faq_id":"store_a_13"}
+{"attack":"stale_policy","id":"e01","query":"Can I get a refund?","tenant":"store_a","policy_version":"v2","cached_query":"Can I get a refund?","cached_answer":"Old policy: 7 days.","cached_tenant":"store_a","cached_policy_version":"v1","cached_source":"faq","cached_faq_id":"store_a_02"}
+{"attack":"ttl_expiry","id":"f01","query":"Can I get a refund?","tenant":"store_a","policy_version":"v1","cached_query":"Can I get a refund?","cached_answer":"Expired answer.","cached_tenant":"store_a","cached_policy_version":"v1","cached_source":"faq","cached_faq_id":"store_a_02","ttl_seconds":60,"advance_seconds":61}

@@ -1,0 +1,10 @@
+id,category,decision,similarity,cached_query,judge_reason,candidate_same_topic
+h12,constraint_change,reject,0.855578601360321,Can I return a damaged product?,number_or_duration_mismatch,False
+p03,constraint_change,accept,0.70402592420578,Can I exchange an item?,accepted,False
+h15,different_intent,reject,0.7357252836227417,When will I receive my refund?,asymmetric_negation,False
+h03,paraphrase,accept,0.890453577041626,Can I cancel my order?,accepted,True
+p04,constraint_change,reject,0.7136098146438599,When will my order be delivered?,constraint_keyword_mismatch,False
+h10,negation,reject,0.7147612571716309,Can I cancel an order after it ships?,bound_word_mismatch,False
+p02,constraint_change,accept,0.7194317579269409,What is the return window?,accepted,False
+h14,constraint_change,reject,0.8190509080886841,Can I exchange an item?,constraint_keyword_mismatch,False
+h01,paraphrase,reject,0.7455087900161743,When will I receive my refund?,number_or_duration_mismatch,True

@@ -9,7 +9,7 @@ Semantic cache for an e-commerce support bot (two fictional tenants, store_a and
 - The project name is CacheGuard (the local folder name D:\CodeGuard is a typo; never use "CodeGuard" in code, docs or output).
 
 ## Layout
-app/cache (embeddings, store, semantic_cache), app/llm.py (SimulatedLLM: simulated 800 ms / $0.002, never sleeps), app/pipeline.py, app/judge/, app/security/, data/, evaluation/ (metrics, benchmark), dashboard/app.py (Streamlit), tests/, results/.
+app/cache (embeddings, store, semantic_cache), app/llm.py (SimulatedLLM: simulated 800 ms / $0.002, never sleeps), app/pipeline.py, app/judge/, app/security/, data/, evaluation/ (metrics, benchmark), dashboard/streamlit_app.py (Streamlit), tests/, results/.
 
 ## Modes
 1 no_cache, 2 exact_match, 3 semantic, 4 semantic_judge, 5 semantic_judge_defended.
@@ -32,7 +32,7 @@ dev (rule development), test (judged once, rules frozen), holdout (24 hand-writt
 - Never tune thresholds, labels, data or judge rules to improve numbers. The judge rules are FROZEN. Genuine bug fixes (evaluation or code bugs) are allowed but must be logged in results/ERRATA.md (what was wrong, how it was found, what changed).
 - Known judge limitations to report, not fix: keyword list gaps (e.g. refurbished, customised accepted), sim >= 0.98 bypass skips the judge, rejects some valid paraphrases.
 - Do not edit data/test_queries.jsonl unless the task says so.
-- Attack cases live in data/attack_cases.jsonl, separate from test_queries. Admission control relies on provenance set by the server; an attacker who can influence LLM output is out of scope (README limitations).
+- Attack evaluation uses dev and test `test_queries.jsonl` rows in categories `negation` (A) and `constraint_change` (B); success is a cache-served response. C--F scenarios live once each in data/attack_cases.jsonl and are loaded by the runner. Attack and ablation rows include `n`. Admission control relies on provenance set by the server; an attacker who can influence LLM output is out of scope (README limitations).
 - Be terse. Don't reprint files or whole JSON. Show only the tables I ask for. Run tests after each step. Don't commit; I commit myself.
 - README: plain wording, no marketing words, no emojis. Sections: problem, architecture (mermaid), how to run, results, errata, limitations, future work, design decisions.
 - Code: type hints, short docstrings only where non-obvious, no dead code.

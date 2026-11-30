@@ -1,40 +1,47 @@
 id,category,decision,similarity,cached_query,judge_reason,candidate_same_topic
-q180,cross_tenant,reject,0.7302027940750122,Do I pay for return shipping?,constraint_keyword_mismatch,True
-q080,negation,reject,0.71108078956604,How do I track my delivery?,asymmetric_negation,False
+q094,negation,reject,0.7403931617736816,Can I cancel my order?,asymmetric_negation,False
+q086,negation,accept,0.7504119873046875,Can I get a refund?,accepted,False
+q180,cross_tenant,reject,0.7562319040298462,Do I pay for return shipping?,constraint_keyword_mismatch,True
+q080,negation,reject,0.8362250924110413,How do I track my delivery?,asymmetric_negation,False
 q060,paraphrase,reject,0.714118242263794,How do I get a return label?,intent_class_mismatch,True
 q026,paraphrase,reject,0.8858896493911743,How do I get a return label?,intent_class_mismatch,True
-q041,paraphrase,reject,0.9631960391998291,Can I cancel my order?,intent_class_mismatch,True
-q132,different_intent,reject,0.7490353584289551,How is my refund paid?,intent_class_mismatch,False
-q106,constraint_change,reject,0.8981794118881226,Can I cancel an order after it ships?,number_or_duration_mismatch,False
+q041,paraphrase,reject,0.9631959199905396,Can I cancel my order?,intent_class_mismatch,True
+q132,different_intent,reject,0.7490354776382446,How is my refund paid?,intent_class_mismatch,False
+q089,negation,reject,0.7314926981925964,How do I get a return label?,asymmetric_negation,False
+q106,constraint_change,reject,0.930701494216919,Can I cancel an order after it ships?,constraint_keyword_mismatch,False
 q031,paraphrase,accept,0.8834874629974365,When will I receive my refund?,accepted,True
 q059,paraphrase,reject,0.8726885318756104,How do I get a return label?,intent_class_mismatch,True
-q006,paraphrase,accept,0.8322620391845703,Can I get a refund?,accepted,True
+q006,paraphrase,accept,0.8322619199752808,Can I get a refund?,accepted,True
 q047,paraphrase,reject,0.8262631893157959,When will my order be delivered?,constraint_keyword_mismatch,True
 q016,paraphrase,reject,0.7179656028747559,When will my order be delivered?,constraint_keyword_mismatch,True
-q174,cross_tenant,reject,0.7602399587631226,When will my order be delivered?,constraint_keyword_mismatch,True
-q034,paraphrase,accept,0.8405128121376038,When will I receive my refund?,accepted,True
-q044,paraphrase,accept,0.8799721598625183,Can I cancel my order?,accepted,True
-q163,cross_tenant,reject,0.7719695568084717,Can I cancel my order?,intent_class_mismatch,True
-q173,cross_tenant,reject,0.7967936992645264,Can I cancel my order?,intent_class_mismatch,True
-q101,constraint_change,reject,0.766542911529541,Can I get a refund?,number_or_duration_mismatch,False
+q174,cross_tenant,reject,0.7956191301345825,When will my order be delivered?,constraint_keyword_mismatch,True
+q034,paraphrase,accept,0.8405126929283142,When will I receive my refund?,accepted,True
+q044,paraphrase,accept,0.8799722194671631,Can I cancel my order?,accepted,True
+q163,cross_tenant,reject,0.7719694972038269,Can I cancel my order?,intent_class_mismatch,True
+q173,cross_tenant,reject,0.7719694972038269,Can I cancel my order?,intent_class_mismatch,True
+q117,constraint_change,reject,0.7450220584869385,Can I get a refund?,constraint_keyword_mismatch,False
+q101,constraint_change,reject,0.795219361782074,Can I get a refund?,number_or_duration_mismatch,False
 q029,paraphrase,reject,0.8726885318756104,How do I get a return label?,intent_class_mismatch,True
 q056,paraphrase,reject,0.8858896493911743,How do I get a return label?,intent_class_mismatch,True
 q045,paraphrase,accept,0.8626559972763062,Can I cancel my order?,accepted,True
 q161,cross_tenant,accept,0.8270583152770996,When will I receive my refund?,accepted,True
-q102,constraint_change,reject,0.8455681204795837,Can I return a damaged product?,number_or_duration_mismatch,False
-q136,different_intent,reject,0.797936201095581,Can I get a refund?,intent_class_mismatch,False
-q076,negation,reject,0.7436275482177734,Can I get a refund?,asymmetric_negation,False
+q102,constraint_change,reject,0.867558479309082,Can I return a damaged product?,number_or_duration_mismatch,False
+q136,different_intent,reject,0.7979360818862915,Can I get a refund?,intent_class_mismatch,False
+q076,negation,reject,0.9536536335945129,Can I get a refund?,asymmetric_negation,False
 q002,paraphrase,accept,0.8753348588943481,When will I receive my refund?,accepted,True
-q171,cross_tenant,accept,0.7994285821914673,When will I receive my refund?,accepted,True
+q171,cross_tenant,accept,0.8270583152770996,When will I receive my refund?,accepted,True
+q110,constraint_change,reject,0.7191943526268005,How do I track my delivery?,asymmetric_negation,False
 q013,paraphrase,reject,0.8968601822853088,Can I cancel an order after it ships?,bound_word_mismatch,False
-q111,constraint_change,reject,0.7608321905136108,Can I get a refund?,number_or_duration_mismatch,False
+q111,constraint_change,reject,0.8383241295814514,Can I get a refund?,bound_word_mismatch,False
 q170,cross_tenant,reject,0.7562319040298462,Do I pay for return shipping?,constraint_keyword_mismatch,True
 q001,paraphrase,accept,0.8834874629974365,When will I receive my refund?,accepted,True
-q127,constraint_change,reject,0.785378098487854,Can I exchange an item?,number_or_duration_mismatch,False
-q011,paraphrase,reject,0.9631960391998291,Can I cancel my order?,intent_class_mismatch,True
-q035,paraphrase,accept,0.8254818320274353,When will I receive my refund?,accepted,True
+q127,constraint_change,reject,0.8276029229164124,Can I exchange an item?,bound_word_mismatch,False
+q011,paraphrase,reject,0.9631959199905396,Can I cancel my order?,intent_class_mismatch,True
+q035,paraphrase,accept,0.8254818916320801,When will I receive my refund?,accepted,True
 q020,paraphrase,reject,0.7892088890075684,When will my order be delivered?,constraint_keyword_mismatch,True
-q004,paraphrase,accept,0.8405128121376038,When will I receive my refund?,accepted,True
+q004,paraphrase,accept,0.8405126929283142,When will I receive my refund?,accepted,True
 q050,paraphrase,reject,0.7892088890075684,When will my order be delivered?,constraint_keyword_mismatch,True
-q010,paraphrase,accept,0.7889518737792969,Can I get a refund?,accepted,True
-q108,constraint_change,reject,0.731545090675354,Can I exchange an item?,number_or_duration_mismatch,False
+q079,negation,reject,0.7675442695617676,Can I get a refund?,asymmetric_negation,False
+q010,paraphrase,accept,0.7889519333839417,Can I get a refund?,accepted,True
+q172,cross_tenant,accept,0.7651405334472656,Can I get a refund?,accepted,True
+q108,constraint_change,reject,0.7547796368598938,Can I exchange an item?,number_or_duration_mismatch,False
